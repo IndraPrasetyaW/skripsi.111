@@ -1,0 +1,16 @@
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100dvh; /* penuh layar stabil */
+    padding: 0 15px;
+    box-sizing: border-box;
+    overflow: hidden; /* cegah scroll kecil */
+}
+
+
+.success-card {
+    max-width: 500px;
+    width: 100%;
+    background: #fff;
+}

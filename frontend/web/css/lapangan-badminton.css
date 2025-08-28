@@ -1,0 +1,47 @@
+/* Banner */
+.banner-container{
+    background: linear-gradient(180deg, #fff 0%, #f8fafc 100%);
+    padding: 60px 0;
+    margin-bottom: 30px;
+}
+.banner-content .banner-title{
+    font-size: 48px;
+    font-weight: 800;
+    color: #222;        /* tebal & gelap */
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+.banner-content .banner-sub{
+    font-size: 18px;
+    color: #555;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Card / Lapangan */
+.card {
+    border-radius: 12px;
+    overflow: hidden;
+}
+.lapangan-img {
+    width: 100%;
+    height: 220px;            /* ukuran seragam */
+    object-fit: cover;        /* crop otomatis */
+    display: block;
+}
+
+/* teks kecil dalam card */
+.card .card-body .small {
+    color: #666;
+}
+
+/* Tombol */
+.btn {
+    border-radius: 8px;
+}
+
+/* Responsive tweak */
+@media (max-width: 768px) {
+    .banner-content .banner-title { font-size: 32px; }
+    .lapangan-img { height: 180px; }
+}

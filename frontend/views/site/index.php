@@ -1,7 +1,7 @@
 <?php
 use yii\helpers\Html;
 use frontend\assets\AppAsset;
-
+use yii\helpers\Url;
 AppAsset::register($this); // Mendaftarkan asset bundle
 ?>
 <!DOCTYPE html>
@@ -16,8 +16,7 @@ AppAsset::register($this); // Mendaftarkan asset bundle
     <!-- Favicons -->
     <link href="assets/img/favicon.png" rel="icon">
     <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-  
-
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com" rel="preconnect">
     <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
@@ -26,46 +25,6 @@ AppAsset::register($this); // Mendaftarkan asset bundle
 </head>
 
 <body class="index-page">
-
-<header id="header" class="header d-flex align-items-center fixed-top">
-    <div class="container-fluid container-xl position-relative d-flex align-items-center">
-
-        <a href="index.html" class="logo d-flex align-items-center me-auto">
-            <!-- Uncomment the line below if you also wish to use an image logo -->
-            <!-- <img src="assets/img/logo.png" alt=""> -->
-            <h1 class="sitename">GOR KAMPUS</h1>
-        </a>
-
-        <nav id="navmenu" class="navmenu">
-            <ul>
-                <li><a href="#hero" class="active">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#portfolio">Portfolio</a></li>
-                <li><a href="#team">Team</a></li>
-                <li class="dropdown"><a href="#"><span>Menu Pilihan</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-                    <ul>
-                        <li><a href="<?= \yii\helpers\Url::to('sewa-lapangan/index')?>">Sewa Lapangan</a></li>
-                        <li><a href="<?= \yii\helpers\Url::to('site/admin')?>">Informasi Admin</a></li>
-                        <li><a href="<?= \yii\helpers\Url::to('event/index')?>">Event</a></li>
-                    </ul>
-                </li>
-            </ul>
-            <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-        </nav>
-
-        <?php if (Yii::$app->user->isGuest): ?>
-        <a class="btn-getstarted" href="site/login">Login</a>
-        <?php else: ?>
-            <!-- Jika sudah login -->
-            <a class="btn-getstarted" href="#"><?= Yii::$app->user->identity->username ?></a>
-            <?= Html::beginForm(['site/logout'], 'post')
-            . Html::submitButton('Logout', ['class' => 'btn-getstarted'])
-            . Html::endForm() ?>
-        <?php endif; ?>
-
-    </div>
-</header>
 
 <main class="main">
 
@@ -79,12 +38,17 @@ AppAsset::register($this); // Mendaftarkan asset bundle
                     <p>Kami adalah tim yang berdedikasi untuk menyediakan fasilitas dan dukungan terbaik
                         bagi para penggemar badminton di kampus.</p>
                     <div class="d-flex">
-                        <a href="site/login" class="btn-get-started">Get Started</a>
-                        <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="glightbox btn-watch-video d-flex align-items-center"><i class="bi bi-play-circle"></i><span>Watch Video</span></a>
+                        <a href="https://youtu.be/q8WOItIN6Pc?si=adgLYUn-7jIeMh6U"
+                           target="_blank"
+                           class="btn-getstarted d-flex align-items-center">
+                            <i class="bi bi-play-circle"></i>
+                            <span>Watch Video</span>
+                        </a>
+
                     </div>
                 </div>
                 <div class="col-lg-6 order-1 order-lg-2 hero-img" data-aos="zoom-out" data-aos-delay="200">
-                    <img src="template/img/pinguin badminton.png" class="img-fluid animated" alt="">
+                    <img src="<?= Url::home() ?>template/img/logogram umpku.png" class="img-fluid animated" alt="">
                 </div>
             </div>
         </div>
@@ -250,91 +214,11 @@ AppAsset::register($this); // Mendaftarkan asset bundle
                 </div>
 
                 <div class="col-lg-5 order-1 order-lg-2 why-us-img">
-                    <img src="template/img/Gor badminton.jpeg" class="img-fluid" alt="" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="<?= Url::home() ?>template/img/Gor badminton.jpeg" class="img-fluid" alt="" data-aos="zoom-in" data-aos-delay="100">
                 </div>
             </div>
 
         </div>
-
-    </section><!-- /Why Us Section -->
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills section">
-
-        <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-            <div class="row">
-
-                <div class="col-lg-6 d-flex align-items-center">
-                    <img src="template/img/suasana gor.jpeg" class="img-fluid" alt="">
-                </div>
-
-                <div class="col-lg-6 pt-4 pt-lg-0 content">
-
-                    <h3>Rata-rata Keramaian GOR Setiap Hari</h3>
-                    <p class="fst-italic">
-                        Lapangan badminton kami selalu ramai dengan pemain yang antusias setiap harinya. Berikut adalah rata-rata keramaian GOR dari hari Senin hingga Minggu:
-                    </p>
-
-                    <div class="skills-content skills-animation">
-
-                        <div class="progress">
-                            <span class="skill"><span>Senin</span> <i class="val">100%</i></span>
-                            <div class="progress-bar-wrap">
-                                <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-                            </div>
-                        </div><!-- End Skills Item -->
-
-                        <div class="progress">
-                            <span class="skill"><span>Selasa</span> <i class="val">90%</i></span>
-                            <div class="progress-bar-wrap">
-                                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-                            </div>
-                        </div><!-- End Skills Item -->
-
-                        <div class="progress">
-                            <span class="skill"><span>Rabu</span> <i class="val">75%</i></span>
-                            <div class="progress-bar-wrap">
-                                <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-                            </div>
-                        </div><!-- End Skills Item -->
-
-                        <div class="progress">
-                            <span class="skill"><span>Kamis</span> <i class="val">55%</i></span>
-                            <div class="progress-bar-wrap">
-                                <div class="progress-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"></div>
-                            </div>
-                        </div><!-- End Skills Item -->
-
-                        <div class="progress">
-                            <span class="skill"><span>Jumat</span> <i class="val">65%</i></span>
-                            <div class="progress-bar-wrap">
-                                <div class="progress-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"></div>
-                            </div>
-                        </div>
-
-                        <div class="progress">
-                            <span class="skill"><span>Sabtu</span> <i class="val">85%</i></span>
-                            <div class="progress-bar-wrap">
-                                <div class="progress-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"></div>
-                            </div>
-                        </div>
-
-                        <div class="progress">
-                            <span class="skill"><span>Minggu</span> <i class="val">45%</i></span>
-                            <div class="progress-bar-wrap">
-                                <div class="progress-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"></div>
-                            </div>
-                        </div>
-
-                    </div>
-
-                </div>
-            </div>
-
-        </div>
-
-    </section><!-- /Skills Section -->
 
     <!-- Services Section -->
     <section id="services" class="services section light-background">
@@ -352,7 +236,7 @@ AppAsset::register($this); // Mendaftarkan asset bundle
                 <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="100">
                     <div class="service-item position-relative">
                         <div class="icon"><i class="bi bi-activity icon"></i></div>
-                        <h4><a href="" class="stretched-link">Penyewaan Lapangan Badminton</a></h4>
+                        <h4>Penyewaan Lapangan Badminton</h4>
                         <p>Nikmati fasilitas lapangan badminton berstandar internasional dengan pencahayaan optimal
                             dan lantai berkualitas. Pemesanan lapangan dapat dilakukan secara online atau langsung di lokasi.</p>
                     </div>
@@ -361,7 +245,7 @@ AppAsset::register($this); // Mendaftarkan asset bundle
                 <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="200">
                     <div class="service-item position-relative">
                         <div class="icon"><i class="bi bi-bounding-box-circles icon"></i></div>
-                        <h4><a href="" class="stretched-link">Penyewaan Peralatan Badminton</a></h4>
+                        <h4>Penyewaan Peralatan Badminton</h4>
                         <p>Tidak membawa raket atau shuttlecock? Kami menyediakan penyewaan peralatan
                             badminton berkualitas tinggi untuk memastikan Anda bisa bermain dengan nyaman tanpa hambatan.</p>
                     </div>
@@ -370,8 +254,8 @@ AppAsset::register($this); // Mendaftarkan asset bundle
                 <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="300">
                     <div class="service-item position-relative">
                         <div class="icon"><i class="bi bi-calendar4-week icon"></i></div>
-                        <h4><a href="" class="stretched-link">Pelatihan dan Bimbingan</a></h4>
-                        <p>agi yang ingin meningkatkan kemampuan bermain, kami menawarkan pelatihan
+                        <h4>Pelatihan dan Bimbingan</h4>
+                        <p>bagi yang ingin meningkatkan kemampuan bermain, kami menawarkan pelatihan
                             dengan pelatih profesional yang siap membantu mengasah keterampilan Anda.</p>
                     </div>
                 </div><!-- End Service Item -->
@@ -379,7 +263,7 @@ AppAsset::register($this); // Mendaftarkan asset bundle
                 <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="400">
                     <div class="service-item position-relative">
                         <div class="icon"><i class="bi bi-broadcast icon"></i></div>
-                        <h4><a href="" class="stretched-link">Turnamen dan Acara Khusus</a></h4>
+                        <h4>Turnamen dan Acara Khusus</h4>
                         <p>GOR kami rutin menyelenggarakan turnamen badminton untuk berbagai level,
                             mulai dari amatir hingga profesional. Kami juga membuka kesempatan untuk menyelenggarakan
                             acara-acara khusus seperti pertandingan persahabatan antar komunitas.</p>
@@ -431,60 +315,45 @@ AppAsset::register($this); // Mendaftarkan asset bundle
                 <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
 
                     <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-                        <img src="template/img/juara1.jpeg" class="img-fluid" alt="">
+                        <img src="<?= Url::home() ?>template/img/lapangan 1.JPG" class="img-fluid" alt="">
                         <div class="portfolio-info">
-                            <p>Sahabat kita yang meraih juara</p>
-                            <a href="template/img/juara 2.jpeg" title="App 1" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                            <a href="<?= Url::home() ?>template/img/lapangan 1.JPG" title="App 1" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
                             <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
                         </div>
                     </div><!-- End Portfolio Item -->
 
                     <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
-                        <img src="template/img/juara 2.jpeg" class="img-fluid" alt="">
+                        <img src="<?= Url::home() ?>template/img/lapangan 2.JPG" class="img-fluid" alt="">
                         <div class="portfolio-info">
-                            <h4>Juara 2 antar negara</h4>
-                            <p>mewakilkan negara indonesia dalam seagames 2016</p>
                         </div>
                     </div><!-- End Portfolio Item -->
 
                     <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
-                        <img src="template/img/batman.jpeg" class="img-fluid" alt="">
-                        <div class="portfolio-info">
-                            <h4>Batman</h4>
-                            <p>Bahkan batman juga ikut bermain Badminton disini</p>
-                        </div>
+                        <img src="<?= Url::home() ?>template/img/lapangan 3.JPG" class="img-fluid" alt="">
                     </div><!-- End Portfolio Item -->
 
                     <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-                        <img src="template/img/gor.jpeg" class="img-fluid" alt="">
-                        <div class="portfolio-info">
-                            <h4>Gor</h4>
-                            <p>Suasana Gor Badminton kami</p>
-                        </div>
+                        <img src="<?= Url::home() ?>template/img/a.JPG" class="img-fluid" alt="">
                     </div><!-- End Portfolio Item -->
 
                     <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
-                        <img src="template/img/sewa raket.jpeg" class="img-fluid" alt="">
-                        <div class="portfolio-info">
-                            <h4>Fasilitas GOR</h4>
-                            <p>Fasilitas yang kami sediakan untuk pengunjung</p>
-                        </div>
+                        <img src="<?= Url::home() ?>template/img/b.JPG" class="img-fluid" alt="">
                     </div><!-- End Portfolio Item -->
 
                     <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
-                        <img src="template/img/clint.jpeg" class="img-fluid" alt="">
-                        <div class="portfolio-info">
-                            <h4>Bermain badminton</h4>
-                            <p>Penjahatpun menyempatkan untuk bermain badminton di GOR!</p>
-                        </div>
+                        <img src="<?= Url::home() ?>template/img/c.JPG" class="img-fluid" alt="">
                     </div><!-- End Portfolio Item -->
 
                     <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-                        <img src="template/img/badminton anime.jpeg" class="img-fluid" alt="">
-                        <div class="portfolio-info">
-                            <h4>Anime Badminton</h4>
-                            <p>Yang suka anime, ini ada anime yang pernah main badminton</p>
-                        </div>
+                        <img src="<?= Url::home() ?>template/img/d.JPG" class="img-fluid" alt="">
+                    </div><!-- End Portfolio Item -->
+
+                    <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
+                        <img src="<?= Url::home() ?>template/img/e.JPG" class="img-fluid" alt="">
+                    </div><!-- End Portfolio Item -->
+
+                    <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
+                        <img src="<?= Url::home() ?>template/img/f.JPG" class="img-fluid" alt="">
                     </div><!-- End Portfolio Item -->
                 </div>
 
@@ -493,69 +362,69 @@ AppAsset::register($this); // Mendaftarkan asset bundle
     </section><!-- /Portfolio Section -->
 
     <!-- Team Section -->
-    <section id="team" class="team section">
-
-        <!-- Section Title -->
-        <div class="container section-title" data-aos="fade-up">
-            <h2>Team</h2>
-            <p>Ini Team Kami yang bertanggungjawab untuk mengurus GOR.</p>
-        </div><!-- End Section Title -->
-
-        <div class="container">
-
-            <div class="row gy-4">
-
-                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-                    <div class="team-member d-flex align-items-start">
-                        <div class="pic"><img src="template/img/Kepala Operasional.jpeg" class="img-fluid" alt=""></div>
-                        <div class="member-info">
-                            <h4>Joko Alexander</h4>
-                            <span>Kepala Operasional</span>
-                        </div>
-                    </div>
-                </div><!-- End Team Member -->
-
-                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-                    <div class="team-member d-flex align-items-start">
-                        <div class="pic"><img src="template/img/Wakil Ketua Pengelola.jpeg" class="img-fluid" alt=""></div>
-                        <div class="member-info">
-                            <h4>Budi William</h4>
-                            <span>Wakil Ketua Pengelola</span>
-                        </div>
-                    </div>
-                </div><!-- End Team Member -->
-
-                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
-                    <div class="team-member d-flex align-items-start">
-                        <div class="pic"><img src="template/img/Koordinator Fasilitas dan Kebersihan.jpeg" class="img-fluid" alt=""></div>
-                        <div class="member-info">
-                            <h4>Agus Anderson</h4>
-                            <span>Koordinator Fasilitas dan Kebersihan</span>
-                        </div>
-                    </div>
-                </div><!-- End Team Member -->
-
-                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
-                    <div class="team-member d-flex align-items-start">
-                        <div class="pic"><img src="template/img/Ketua Pengelola GOR.jpeg" class="img-fluid" alt=""></div>
-                        <div class="member-info">
-                            <h4>Yanto Jepson</h4>
-                            <span>Ketua Pengelola GOR</span>
-                            <div class="social">
-                                <a href=""><i class="bi bi-twitter-x"></i></a>
-                                <a href=""><i class="bi bi-facebook"></i></a>
-                                <a href=""><i class="bi bi-instagram"></i></a>
-                                <a href=""> <i class="bi bi-linkedin"></i> </a>
-                            </div>
-                        </div>
-                    </div>
-                </div><!-- End Team Member -->
-
-            </div>
-
-        </div>
-
-    </section><!-- /Team Section -->
+<!--    <section id="team" class="team section">-->
+<!---->
+<!--        <!- Section Title -->
+<!--        <div class="container section-title" data-aos="fade-up">-->
+<!--            <h2>Team</h2>-->
+<!--            <p>Ini Team Kami yang bertanggungjawab untuk mengurus GOR.</p>-->
+<!--        </div><!- End Section Title -->
+<!---->
+<!--        <div class="container">-->
+<!---->
+<!--            <div class="row gy-4">-->
+<!---->
+<!--                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">-->
+<!--                    <div class="team-member d-flex align-items-start">-->
+<!--                        <div class="pic"><img src="--><?php //= Url::home() ?><!--template/img/Kepala Operasional.jpeg" class="img-fluid" alt=""></div>-->
+<!--                        <div class="member-info">-->
+<!--                            <h4>Joko Alexander</h4>-->
+<!--                            <span>Kepala Operasional</span>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div><!-End Team Member -->
+<!---->
+<!--                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">-->
+<!--                    <div class="team-member d-flex align-items-start">-->
+<!--                        <div class="pic"><img src="--><?php //= Url::home() ?><!--template/img/Wakil Ketua Pengelola.jpeg" class="img-fluid" alt=""></div>-->
+<!--                        <div class="member-info">-->
+<!--                            <h4>Budi William</h4>-->
+<!--                            <span>Wakil Ketua Pengelola</span>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div><!- End Team Member -->
+<!---->
+<!--                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">-->
+<!--                    <div class="team-member d-flex align-items-start">-->
+<!--                        <div class="pic"><img src="--><?php //= Url::home() ?><!--template/img/Koordinator Fasilitas dan Kebersihan.jpeg" class="img-fluid" alt=""></div>-->
+<!--                        <div class="member-info">-->
+<!--                            <h4>Agus Anderson</h4>-->
+<!--                            <span>Koordinator Fasilitas dan Kebersihan</span>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div><!- End Team Member -->
+<!---->
+<!--                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">-->
+<!--                    <div class="team-member d-flex align-items-start">-->
+<!--                        <div class="pic"><img src="--><?php //= Url::home() ?><!--template/img/Ketua Pengelola GOR.jpeg" class="img-fluid" alt=""></div>-->
+<!--                        <div class="member-info">-->
+<!--                            <h4>Yanto Jepson</h4>-->
+<!--                            <span>Ketua Pengelola GOR</span>-->
+<!--                            <div class="social">-->
+<!--                                <a href=""><i class="bi bi-twitter-x"></i></a>-->
+<!--                                <a href=""><i class="bi bi-facebook"></i></a>-->
+<!--                                <a href=""><i class="bi bi-instagram"></i></a>-->
+<!--                                <a href=""> <i class="bi bi-linkedin"></i> </a>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div><!- End Team Member -->
+<!---->
+<!--            </div>-->
+<!---->
+<!--        </div>-->
+<!---->
+<!--    </section><!-- /Team Section -->-->
     <div class="container" data-aos="fade-up" data-aos-delay="100">
 
         <div class="swiper init-swiper">
@@ -580,6 +449,10 @@ AppAsset::register($this); // Mendaftarkan asset bundle
 <footer id="footer" class="footer">
 </footer>
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+
 </body>
 
 </html>

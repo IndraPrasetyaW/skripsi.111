@@ -1,5 +1,5 @@
-.site-login {
-    background: url('../template/img/netflix.jpg') no-repeat center center fixed;
+.site-signup {
+    /*background: url('../template/img/netflix.jpg') no-repeat center center fixed;*/
     background-size: cover;
     height: 100vh;
     display: flex;
@@ -7,7 +7,7 @@
     align-items: center;
 }
 
-.login-box {
+.signup-box {
     background-color: rgba(255, 255, 255, 0.8);
     padding: 30px;
     border-radius: 10px;

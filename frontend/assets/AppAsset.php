@@ -19,6 +19,7 @@ class AppAsset extends AssetBundle
         "template/vendor/glightbox/css/glightbox.min.css",
         "template/vendor/swiper/swiper-bundle.min.css",
         "template/css/main.css",
+        "css/booking.css",
 ];
     public $js = [
         "template/vendor/bootstrap/js/bootstrap.bundle.min.js",

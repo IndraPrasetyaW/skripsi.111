@@ -1,81 +1,55 @@
 <?php
+use yii\helpers\Html;
+use yii\helpers\Url;
 
 /** @var \yii\web\View $this */
 /** @var string $content */
-
-use backend\assets\AppAsset;
-use common\widgets\Alert;
-use yii\bootstrap5\Breadcrumbs;
-use yii\bootstrap5\Html;
-use yii\bootstrap5\Nav;
-use yii\bootstrap5\NavBar;
-
-AppAsset::register($this);
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
-<html lang="<?= Yii::$app->language ?>" class="h-100">
+<html lang="en">
 <head>
-    <meta charset="<?= Yii::$app->charset ?>">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <?php $this->registerCsrfMetaTags() ?>
+    <meta charset="UTF-8">
     <title><?= Html::encode($this->title) ?></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <?= Html::csrfMetaTags() ?>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- CSS Admin -->
+    <link rel="stylesheet" href="<?= Url::to('@web/css/admin.css') ?>">
+
     <?php $this->head() ?>
 </head>
-<body class="d-flex flex-column h-100">
+
+<body class="<?= Yii::$app->controller->id ?>">
 <?php $this->beginBody() ?>
 
-<header>
-    <?php
-    NavBar::begin([
-        'brandLabel' => Yii::$app->name,
-        'brandUrl' => Yii::$app->homeUrl,
-        'options' => [
-            'class' => 'navbar navbar-expand-md navbar-dark bg-dark fixed-top',
-        ],
-    ]);
-    $menuItems = [
-        ['label' => 'Home', 'url' => ['/site/index']],
-    ];
-    if (Yii::$app->user->isGuest) {
-        $menuItems[] = ['label' => 'Login', 'url' => ['/site/login']];
-    }     
-    echo Nav::widget([
-        'options' => ['class' => 'navbar-nav me-auto mb-2 mb-md-0'],
-        'items' => $menuItems,
-    ]);
-    if (Yii::$app->user->isGuest) {
-        echo Html::tag('div',Html::a('Login',['/site/login'],['class' => ['btn btn-link login text-decoration-none']]),['class' => ['d-flex']]);
-    } else {
-        echo Html::beginForm(['/site/logout'], 'post', ['class' => 'd-flex'])
-            . Html::submitButton(
-                'Logout (' . Yii::$app->user->identity->username . ')',
-                ['class' => 'btn btn-link logout text-decoration-none']
-            )
-            . Html::endForm();
-    }
-    NavBar::end();
-    ?>
-</header>
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-2 bg-light border-end vh-100 p-3">
+            <h4 class="mb-4">🏸 GOR Admin</h4>
+            <nav class="nav flex-column">
+                <a class="nav-link" href="<?= Url::to(['site/index']) ?>">📊 Dashboard</a>
+                <a class="nav-link" href="<?= Url::to(['sewa/index']) ?>">📝 Penyewaan</a>
+                <a class="nav-link" href="<?= Url::to(['lapangan/index']) ?>">🏸 Lapangan</a>
+                <?= Html::beginForm(['site/logout'], 'post', ['class' => 'mt-3']) ?>
+                <?= Html::submitButton('🚪 Logout', ['class' => 'btn btn-danger w-100']) ?>
+                <?= Html::endForm() ?>
+            </nav>
+        </div>
 
-<main role="main" class="flex-shrink-0">
-    <div class="container">
-        <?= Breadcrumbs::widget([
-            'links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : [],
-        ]) ?>
-        <?= Alert::widget() ?>
-        <?= $content ?>
+        <!-- Content -->
+        <div class="col-md-10 p-4">
+            <?= $content ?>
+        </div>
     </div>
-</main>
-
-<footer class="footer mt-auto py-3 text-muted">
-    <div class="container">
-        <p class="float-start">&copy; <?= Html::encode(Yii::$app->name) ?> <?= date('Y') ?></p>
-        <p class="float-end"><?= Yii::powered() ?></p>
-    </div>
-</footer>
+</div>
 
 <?php $this->endBody() ?>
 </body>
 </html>
-<?php $this->endPage();
+<?php $this->endPage() ?>

@@ -64,6 +64,7 @@ body {
   color: var(--default-color);
   background-color: var(--background-color);
   font-family: var(--default-font);
+  margin: 0;
 }
 
 a {
@@ -847,12 +848,15 @@ section,
 # Hero Section
 --------------------------------------------------------------*/
 .hero {
-  width: 100%;
-  min-height: 80vh;
-  position: relative;
-  padding: 120px 0 60px 0;
-  display: flex;
-  align-items: center;
+  width: 100%;                /* Memenuhi lebar penuh */
+  min-height: 80vh;          /* Tinggi minimum 80% dari viewport */
+  position: relative;         /* Posisi relatif untuk elemen anak jika diperlukan */
+  padding: 120px 0 60px;     /* Padding atas, bawah, dan kiri/kanan */
+  display: flex;             /* Menggunakan Flexbox */
+  align-items: center;       /* Memusatkan elemen secara vertikal */
+  justify-content: center;    /* Memusatkan elemen secara horizontal */
+  background-color: #f0f0f0; /* Ganti dengan warna latar belakang yang diinginkan */
+  box-sizing: border-box;
 }
 
 .hero h1 {

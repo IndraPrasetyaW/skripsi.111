@@ -8,6 +8,10 @@ use yii\filters\VerbFilter;
 use yii\filters\AccessControl;
 use yii\web\Controller;
 use yii\web\Response;
+use common\models\SignupForm;
+use backend\models\AdminLoginForm;
+use backend\models\AdminSignupForm;
+
 
 /**
  * Site controller
@@ -24,11 +28,11 @@ class SiteController extends Controller
                 'class' => AccessControl::class,
                 'rules' => [
                     [
-                        'actions' => ['login', 'error'],
+                        'actions' => ['login', 'error', 'index', 'signup'],
                         'allow' => true,
                     ],
                     [
-                        'actions' => ['logout', 'index'],
+                        'actions' => ['logout',],
                         'allow' => true,
                         'roles' => ['@'],
                     ],
@@ -62,8 +66,13 @@ class SiteController extends Controller
      */
     public function actionIndex()
     {
+        if (Yii::$app->user->isGuest) {
+            return $this->redirect(['site/login']);
+        }
+
         return $this->render('index');
     }
+
 
     /**
      * Login action.
@@ -78,9 +87,10 @@ class SiteController extends Controller
 
         $this->layout = 'blank';
 
-        $model = new LoginForm();
+        $model = new AdminLoginForm(); // Ganti dari LoginForm
+
         if ($model->load(Yii::$app->request->post()) && $model->login()) {
-            return $this->goBack();
+            return $this->redirect(['sewa/index']);
         }
 
         $model->password = '';
@@ -101,4 +111,21 @@ class SiteController extends Controller
 
         return $this->goHome();
     }
+
+    public function actionSignup()
+    {
+        $this->layout = 'blank';
+
+        $model = new AdminSignupForm(); // Ganti dari SignupForm
+
+        if ($model->load(Yii::$app->request->post()) && $admin = $model->signup()) {
+            Yii::$app->session->setFlash('success', 'Admin berhasil dibuat. Silakan login.');
+            return $this->redirect(['login']);
+        }
+
+        return $this->render('signup', [
+            'model' => $model,
+        ]);
+    }
+
 }

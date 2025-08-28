@@ -15,8 +15,13 @@ return [
         // other modules
         'gridview' => [
             'class' => 'kartik\grid\Module',
+            'class' => 'yii\gii\Module',
+            'allowedIPs' =>['127.0.0.1', '::1'],
             // 'bsVersion' => '5.x', // Uncomment and set if you are using Bootstrap 5
         ],
+    ],
+    'aliases' => [
+        '@uploads' => '@frontend/web/uploads', // Sesuaikan path sesuai lokasi folder penyimpanan file
     ],
     'components' => [
         'request' => [

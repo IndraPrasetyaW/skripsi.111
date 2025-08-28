@@ -75,6 +75,7 @@ class SiteController extends Controller
      */
     public function actionIndex()
     {
+        $this->layout = 'main';
         return $this->render('index');
     }
 
@@ -264,5 +265,10 @@ class SiteController extends Controller
     public function actionSewaLapangan()
     {
         return $this->render('index');
+    }
+    public function actionOther()
+    {
+        $this->layout = 'other'; // Mengatur layout ke 'other'
+        return $this->render('other');
     }
 }

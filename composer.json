@@ -21,7 +21,10 @@
         "denkorolkov/yii2-ajaxcrud-bs5": "@dev",
         "kartik-v/yii2-bootstrap5-dropdown": "@dev",
         "kartik-v/yii2-widget-datepicker": "dev-master",
-        "kartik-v/yii2-widget-timepicker": "dev-master"
+        "kartik-v/yii2-widget-timepicker": "dev-master",
+        "mpdf/mpdf": "^8.2",
+        "midtrans/midtrans-php": "^2.6",
+        "kartik-v/yii2-mpdf": "^1.0"
     },
     "require-dev": {
         "yiisoft/yii2-debug": "~2.1.0",

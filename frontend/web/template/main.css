@@ -45,9 +45,9 @@
 }
 
 .dark-background {
-  --background-color: #37517e;
+  --background-color: white;
   --default-color: #ffffff;
-  --heading-color: #ffffff;
+  --heading-color: black;
   --surface-color: #4668a2;
   --contrast-color: #ffffff;
 }
@@ -64,6 +64,7 @@ body {
   color: var(--default-color);
   background-color: var(--background-color);
   font-family: var(--default-font);
+  margin: 0;
 }
 
 a {
@@ -143,7 +144,7 @@ h6 {
 # Global Header
 --------------------------------------------------------------*/
 .header {
-  --background-color: #3d4d6a;
+  --background-color: orangered !important;
   --heading-color: #ffffff;
   color: var(--default-color);
   background-color: var(--background-color);
@@ -863,7 +864,7 @@ section,
 }
 
 .hero p {
-  color: color-mix(in srgb, var(--default-color), transparent 30%);
+  color: black;
   margin: 5px 0 30px 0;
   font-size: 22px;
   line-height: 1.3;

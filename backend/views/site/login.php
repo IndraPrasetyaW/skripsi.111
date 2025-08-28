@@ -29,4 +29,7 @@ $this->title = 'Login';
 
         <?php ActiveForm::end(); ?>
     </div>
+    <div class="mt-2 text-center">
+        <?= Html::a('Belum punya akun? Daftar di sini', ['site/signup']) ?>
+    </div>
 </div>

@@ -1,0 +1,198 @@
+.image-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 120px;
+}
+
+.left-image {
+    flex: 1;
+    margin-right: 10px; /* Memberikan jarak antara gambar kiri dan kanan */
+}
+
+.right-images {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    align-items: center;
+}
+
+.left-image img {
+    width: 100%; /* Mengambil 100% dari lebar induk */
+    height: auto; /* Memastikan tinggi gambar proporsional */
+    max-width: 100%; /* Atur lebar maksimum sesuai kebutuhan */
+    margin-bottom: 10px; /* Jarak antara gambar */
+    border-radius: 10px; /* Membuat sudut gambar melengkung */
+    object-fit: cover; /* Memastikan gambar mengisi area tanpa distorsi */
+}
+
+.right-images img {
+    width: 100%; /* Mengambil 100% dari lebar induk */
+    height: auto; /* Memastikan tinggi gambar proporsional */
+    max-width: 100%; /* Atur lebar maksimum sesuai kebutuhan */
+    margin-bottom: 10px; /* Jarak antara gambar */
+    border-radius: 10px; /* Membuat sudut gambar melengkung */
+    object-fit: cover; /* Memastikan gambar mengisi area tanpa distorsi */
+    max-height: 225px; /* Maksimum tinggi untuk gambar 2 dan 3 */
+}
+
+.facilities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.facility {
+    display: flex;
+    align-items: center;
+    background: #e9ecef;
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-size: 14px;
+}
+
+.button {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.button:hover {
+    background-color: #c82333;
+}
+
+.map-link {
+    color: #dc3545;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.facilities-list {
+    display: flex;
+    flex-wrap: wrap; /* Allows wrapping if there are too many items */
+    gap: 20px; /* Add spacing between items */
+}
+
+.facilities-list p {
+    display: flex;
+    align-items: center; /* Align icons and text vertically */
+    font-size: 16px;
+}
+
+.facilities-icons {
+    font-size: 20px;
+    margin-right: 10px; /* Space between icon and text */
+}
+
+.location-box {
+    background-color: #f8f8f8;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.price-box {
+    background-color: #f8f8f8;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.cta-button {
+    background-color: #c0392b;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.cta-button:hover {
+    background-color: #a93226;
+}
+
+.info-box {
+    background-color: #f8f8f8;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.download-app-button {
+    background-color: #f0f0f0;
+    padding: 8px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.calendar {
+    margin-top: 20px;
+}
+/* CSS untuk mengatur gambar agar lebih kecil dan memberi radius */
+.time-box {
+    border: 1px solid #ccc; /* Garis batas kotak */
+    padding: 15px; /* Padding di dalam kotak */
+    border-radius: 10px; /* Sudut melengkung */
+    background-color: #f8f8f8; /* Warna latar belakang kotak */
+    display: none; /* Sembunyikan kotak waktu secara default */
+}
+
+.time-grid {
+    display: flex; /* Mengatur flexbox untuk kotak waktu */
+    flex-wrap: wrap; /* Membungkus jika ada banyak slot */
+    gap: 10px; /* Jarak antara kotak waktu */
+}
+
+.time-slot {
+    background-color: #e9ecef; /* Warna latar belakang slot waktu */
+    padding: 10px; /* Padding di dalam slot waktu */
+    border-radius: 5px; /* Sudut melengkung slot waktu */
+    flex: 1 1 calc(25% - 10px); /* Mengatur lebar kotak agar fleksibel, 4 kotak dalam satu baris */
+    text-align: center; /* Teks di tengah */
+    min-width: 150px; /* Minimum lebar untuk menjaga agar kotak tetap rapi */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Bayangan untuk efek 3D */
+}
+.container {
+    margin-top: 50px; /* Mengatur jarak atas kontainer jika diperlukan */
+}
+
+.col-md-6 img {
+    width: 90%; /* Mengatur lebar gambar menjadi 80% dari kolom */
+    height: auto; /* Memastikan tinggi gambar proporsional */
+    max-width: 100%; /* Mengatur lebar maksimum sesuai kebutuhan */
+    border-radius: 15px; /* Menambahkan radius pada sudut gambar */
+    object-fit: cover; /* Memastikan gambar mengisi area tanpa distorsi */
+    border-radius: 60px;
+}
+.img-fluid {
+    max-width: 84%;
+    height: auto;
+}
+.fieldBookingCartFormButton {
+    background-color: #007bff; /* Warna latar belakang */
+    color: #ffffff; /* Warna teks */
+    border: none; /* Menghilangkan border default */
+    border-radius: 25px; /* Membuat sudut tombol membulat */
+    padding: 15px; /* Padding untuk memberikan ruang di dalam tombol */
+    font-size: 18px; /* Ukuran font */
+    font-weight: bold; /* Menguatkan teks */
+    transition: background-color 0.3s, transform 0.2s; /* Animasi transisi */
+    cursor: pointer; /* Kursor pointer */
+    width: 100%; /* Membuat tombol memenuhi lebar */
+}
+
+.fieldBookingCartFormButton:hover {
+    background-color: #0056b3; /* Warna latar belakang saat hover */
+    transform: translateY(-2px); /* Mengangkat tombol saat hover */
+}
+
+.fieldBookingCartFormButton:active {
+    transform: translateY(0); /* Mengembalikan posisi tombol saat diklik */
+}
+
+
+
